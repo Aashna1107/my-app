@@ -1,23 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+
+// Import pages
+import Home from './pages/Home';
+import CitizenDashboard from './pages/CitizenDashboard';
+import PolicyDashboard from './pages/PolicyDashboard';
+
+// Import components
+import Navbar from './components/Navbar';
+import AQICard from './components/AQICard';
+import ForeCastCard from './components/ForeCastCard';
+import SourceBreakdown from './components/SourceBreakdown';
+
+// Import dummy data
+import DummyData from './Data/DummyData';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      {/* Navbar shown on all pages */}
+      <Navbar />
+
+      {/* Example: Show Home page */}
+      <Home />
+
+      {/* Optionally show multiple pages/components */}
+      {/* <CitizenDashboard /> */}
+      {/* <PolicyDashboard /> */}
+
+      {/* Example rendering components with dummy data */}
+      <div style={{ display: 'flex', gap: '20px', marginTop: '20px' }}>
+        <AQICard Data={DummyData.aqi} />
+        <ForeCastCard Data={DummyData.ForeCastData} />
+      </div>
+
+      <SourceBreakdown Data={DummyData.SourceBreakdown} />
     </div>
   );
 }
